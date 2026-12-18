@@ -19,9 +19,19 @@ public final class RoomRedisKeys {
         return BASE + "user:" + userId;
     }
 
-    /** 房间基本信息。 */
-    public static String info(String roomNo) {
-        return BASE + roomNo + ":info";
+    /** 房主用户号，成员角色判断使用。 */
+    public static String owner(String roomNo) {
+        return BASE + roomNo + ":owner";
+    }
+
+    /** 房间准入方式，仅在公开房和密码房之间切换时失效。 */
+    public static String access(String roomNo) {
+        return BASE + roomNo + ":access";
+    }
+
+    /** 房间解散标记，独立于房主和准入方式的缓存。 */
+    public static String closed(String roomNo) {
+        return BASE + roomNo + ":closed";
     }
 
     /** 管理员集合。 */

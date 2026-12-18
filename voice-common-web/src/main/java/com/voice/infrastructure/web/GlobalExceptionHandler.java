@@ -2,7 +2,7 @@ package com.voice.infrastructure.web;
 
 import com.voice.common.api.ApiResponse;
 import com.voice.common.error.BizException;
-import com.voice.common.error.RoomPasswordException;
+import com.voice.common.error.NumericHintException;
 import java.util.Map;
 import com.voice.common.error.ErrorCode;
 import jakarta.validation.ConstraintViolationException;
@@ -29,9 +29,9 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    /** 进房重试提示仅返回数字，禁止缓存用户的锁定状态。 */
-    @ExceptionHandler(RoomPasswordException.class)
-    public ResponseEntity<ApiResponse<Map<String, Integer>>> password(RoomPasswordException ex) {
+    /** 只返回业务明确公开的数字提示，禁止缓存用户状态。 */
+    @ExceptionHandler(NumericHintException.class)
+    public ResponseEntity<ApiResponse<Map<String, Integer>>> hint(NumericHintException ex) {
         ErrorCode code = ex.errorCode();
         return ResponseEntity.status(code.httpStatus()).cacheControl(CacheControl.noStore())
                 .body(new ApiResponse<>(code.code(), code.message(), ex.hint(), RequestIds.current()));
