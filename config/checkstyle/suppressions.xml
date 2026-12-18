@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<!--
+  存量基线。按「文件 + 检查」豁免引入门禁时已经存在的违规。
+  新文件不要加到这里。旧文件上同一检查的新增违规仍被豁免，新文件没有对应条目。
+-->
+<suppressions>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]api[/\\]ApiResponse\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]api[/\\]PageQuery\.java"/>
+    <suppress checks="ConstantNameCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]bean[/\\]AbstractObject\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]bean[/\\]AbstractObject\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]bean[/\\]BeanCopierUtils\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]bean[/\\]BeanCopierUtils\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]bean[/\\]ObjectUtils\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]error[/\\]BizException\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]error[/\\]BizException\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]error[/\\]ErrorCode\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]text[/\\]AppClock\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]text[/\\]AppClock\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]text[/\\]CursorCodec\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-base[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]config[/\\]VoiceProperties\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-security[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]common[/\\]security[/\\]TokenCodec\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]ClientAddresses\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]DocsGateFilter\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]DocsGateFilter\.java"/>
+    <suppress checks="ConstantNameCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]GlobalExceptionHandler\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]GlobalExceptionHandler\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]Knife4jCompatibilityConfig\.java"/>
+    <suppress checks="JavadocVariableCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]RequestIds\.java"/>
+    <suppress checks="MissingJavadocMethodCheck" files="voice-common-web[/\\]src[/\\]main[/\\]java[/\\]com[/\\]voice[/\\]infrastructure[/\\]web[/\\]RequestIds\.java"/>
+</suppressions>

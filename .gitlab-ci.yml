@@ -1,0 +1,8 @@
+# 只验证，不部署。令牌使用 CI_JOB_TOKEN，不写进仓库。
+stages:
+  - verify
+
+verify:
+  image: maven:3.9.9-eclipse-temurin-21
+  script:
+    - mvn -B verify
