@@ -66,6 +66,8 @@ public enum ErrorCode {
     ROOM_SESSION_MISMATCH(40313, HttpStatus.FORBIDDEN, "房间与当前会话不匹配"),
     /** 房间操作权限不足。 */
     ROOM_PERMISSION_DENIED(40314, HttpStatus.FORBIDDEN, "房间操作权限不足"),
+    /** 当前用户在该房间的黑名单中。 */
+    ROOM_BLACKLISTED(40315, HttpStatus.FORBIDDEN, "你已被该房间拉黑，无法进入房间"),
     /** 受保护房间需要输入密码。 */
     ROOM_PASSWORD_REQUIRED(40320, HttpStatus.FORBIDDEN, "请输入房间密码"),
     /** 可继续尝试的密码错误。 */

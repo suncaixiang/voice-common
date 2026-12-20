@@ -17,7 +17,7 @@
 以下改动发生在上述快照统计之后，单独列出，不计入上面的路径数。
 
 - Common 在 [voice-common-base](../voice-common-base/pom.xml) 声明 Jackson 依赖，新增 [JsonUtils](../voice-common-base/src/main/java/com/voice/common/text/JsonUtils.java) 和 [JsonUtilsTest](../voice-common-base/src/test/java/com/voice/common/text/JsonUtilsTest.java)。
-- Core 的 [RoomMemberStore](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/impl/RoomMemberStore.java) 移除本地解析方法。移除 `CacheJson` 和 `CacheJsonTest`，测试迁至 Common 和配置缓存测试。
+- Core 的 [RoomMemberStore（现为 RoomSessionStore）](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/impl/RoomSessionStore.java) 移除本地解析方法。移除 `CacheJson` 和 `CacheJsonTest`，测试迁至 Common 和配置缓存测试。
 - [voice-common-redis](../voice-common-redis/pom.xml) 引用 Common Base 的事务回调与配置。[RedisObjectCache](../voice-common-redis/src/main/java/com/voice/infrastructure/redis/RedisObjectCache.java) 和 [CacheValueCodec](../voice-common-redis/src/main/java/com/voice/infrastructure/redis/CacheValueCodec.java) 接管 Banner、国家、敏感词和用户设置的对象读写。参考 [编解码器单测](../voice-common-redis/src/test/java/com/voice/infrastructure/redis/CacheValueCodecTest.java)、[版本隔离测试](../../voice-core/voice-core-config/src/test/java/com/voice/config/cache/ConfigCacheTtlTest.java) 和 [Redis 兼容性测试](../../voice-core/voice-core-config/src/test/java/com/voice/config/cache/ConfigCacheRedisTest.java)。
 - Core 还调整了 `PushFrames`、`BizOutboxPublisherImpl`、`IdentityTokenManager`、`AgoraChatRestClient` 和 `AliyunContentSecurityService`。WebSocket 的 `PresenceFrames`、`PresenceRoomListener` 使用相同的读写工具。
 - 补充房间脚本、缓存回源、出站重试和心跳帧回归用例，同步五仓研发规范和现有 Redis 规则。
@@ -120,7 +120,7 @@
 - [RoomMemberService.java](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/RoomMemberService.java) · `voice-core-room` · 时间范围内，待复核
 - [RoomMemberServiceImpl.java](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/impl/RoomMemberServiceImpl.java) · `voice-core-room` · 修改
 - [RoomMemberSnapshot.java](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/impl/RoomMemberSnapshot.java) · `voice-core-room` · 新增
-- [RoomMemberStore.java](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/impl/RoomMemberStore.java) · `voice-core-room` · 时间范围内，待复核
+- [RoomMemberStore.java（现为 RoomSessionStore.java）](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/impl/RoomSessionStore.java) · `voice-core-room` · 时间范围内，待复核
 - [RoomMemberView.java](../../voice-core/voice-core-room/src/main/java/com/voice/room/model/RoomMemberView.java) · `voice-core-room` · 时间范围内，待复核
 - [RoomRole.java](../../voice-core/voice-core-room/src/main/java/com/voice/room/enums/RoomRole.java) · `voice-core-room` · 时间范围内，待复核
 - [RoomRtc.java](../../voice-core/voice-core-room/src/main/java/com/voice/room/service/impl/RoomRtc.java) · `voice-core-room` · 时间范围内，待复核

@@ -61,6 +61,12 @@ public class GlobalExceptionHandler {
         return fail(ErrorCode.BAD_REQUEST, ErrorCode.BAD_REQUEST.message());
     }
 
+    /** 容器拒绝超大文件或整份表单时返回统一参数错误。 */
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiResponse<Void>> tooLarge() {
+        return fail(ErrorCode.BAD_REQUEST, "上传文件或请求过大");
+    }
+
     @ExceptionHandler(DuplicateKeyException.class)
     public ResponseEntity<ApiResponse<Void>> duplicate(DuplicateKeyException ex) {
         log.error("duplicate key", ex);
