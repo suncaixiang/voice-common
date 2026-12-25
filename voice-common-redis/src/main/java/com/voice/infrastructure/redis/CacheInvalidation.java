@@ -32,13 +32,13 @@ final class CacheInvalidation {
     }
 
     /** 版本切换失败才需要重试。超时后多推进一次版本不会恢复旧值。 */
-    void advance(RedissonClient redis, String key, int attempt) {
+    void advance(RedissonClient redis, String key, int attempt, Runnable onInvalidated) {
         long previous;
         try {
             previous = redis.getAtomicLong(key + ":version").getAndIncrement();
         } catch (RuntimeException ex) {
             LOG.warn("配置版本切换失败 key={} attempt={} type={}", key, attempt, ex.getClass().getSimpleName());
-            retry(redis, key, attempt);
+            retry(key, attempt, () -> advance(redis, key, attempt + 1, onInvalidated));
             return;
         }
         try {
@@ -47,17 +47,32 @@ final class CacheInvalidation {
             // 新请求已读新版本，旧桶只需等待自然过期。
             LOG.warn("旧配置清理失败 key={} type={}", key, ex.getClass().getSimpleName());
         }
+        if (onInvalidated != null) {
+            // 已恢复的缓存切换不消耗通知的重试次数。
+            notifyReaders(key, 0, onInvalidated);
+        }
+    }
+
+    /** 通知失败只重发通知，不重复切换缓存版本，也不影响已提交的业务结果。 */
+    private void notifyReaders(String key, int attempt, Runnable onInvalidated) {
+        try {
+            onInvalidated.run();
+        } catch (RuntimeException ex) {
+            LOG.warn("配置更新通知失败 key={} attempt={} type={}", key, attempt, ex.getClass().getSimpleName());
+            // 通知和版本切换必须独立合并，否则通知重试可能吞掉后续版本切换。
+            retry("notify:" + key, attempt, () -> notifyReaders(key, attempt + 1, onInvalidated));
+        }
     }
 
     /** 执行前先移除登记，防止执行期间提交的下一次失效被吞掉。 */
-    private void retry(RedissonClient redis, String key, int attempt) {
+    private void retry(String key, int attempt, Runnable task) {
         if (attempt >= DELAYS.length || !waiting.add(key)) {
             return;
         }
         try {
             retries.schedule(() -> {
                 waiting.remove(key);
-                advance(redis, key, attempt + 1);
+                task.run();
             }, Instant.now().plusSeconds(DELAYS[attempt]));
         } catch (RejectedExecutionException ex) {
             waiting.remove(key);

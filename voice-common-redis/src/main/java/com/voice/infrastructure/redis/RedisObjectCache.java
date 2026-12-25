@@ -120,7 +120,12 @@ public class RedisObjectCache {
 
     /** 提交后独立处理每个配置键，回滚时不切换版本。 */
     public void clear(String key) {
-        AfterCommit.run(() -> invalidation.advance(redis, key, 0));
+        clear(key, null);
+    }
+
+    /** 版本切换成功后再通知读取方。回调按键合并重试，须幂等且不依赖原请求上下文。 */
+    public void clear(String key, Runnable onInvalidated) {
+        AfterCommit.run(() -> invalidation.advance(redis, key, 0, onInvalidated));
     }
 
     /** 应用停止时取消尚未到期的重试，旧桶保留原有 TTL。 */

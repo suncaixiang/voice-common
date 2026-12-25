@@ -34,6 +34,12 @@ public enum ErrorCode {
     REFRESH_TOKEN_REUSED(40106, HttpStatus.UNAUTHORIZED, "刷新凭证已使用"),
     /** 刷新请求已经被后续轮换取代，客户端应保留新凭证。 */
     REFRESH_SUPERSEDED(40906, HttpStatus.CONFLICT, "刷新结果已被更新"),
+    /** 同一平台需要先解绑原身份，禁止静默覆盖。 */
+    IDENTITY_ALREADY_BOUND(40907, HttpStatus.CONFLICT, "当前平台已绑定其他第三方账号，请先解绑"),
+    /** 第三方身份已被占用，不透露账号归属。 */
+    IDENTITY_IN_USE(40908, HttpStatus.CONFLICT, "该第三方账号已绑定其他账号"),
+    /** 正式账号至少保留一个可登录的身份。 */
+    IDENTITY_LAST_REQUIRED(40909, HttpStatus.CONFLICT, "至少保留一个登录方式"),
     /** 账号已封禁。 */
     BANNED(40301, HttpStatus.FORBIDDEN, "账号已封禁"),
     /** 当前设备已达到注册上限。 */
