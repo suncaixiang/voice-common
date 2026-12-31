@@ -84,6 +84,8 @@ public enum ErrorCode {
     ROOM_PASSWORD_INCORRECT(40321, HttpStatus.FORBIDDEN, "房间密码错误，请重新输入"),
     /** 同一用户在本房间的尝试次数已用尽。 */
     ROOM_PASSWORD_LOCKED(40322, HttpStatus.FORBIDDEN, "密码错误次数过多，请稍后再试"),
+    /** 被踢出后暂时不能进入原房间。 */
+    ROOM_KICKED(40323, HttpStatus.FORBIDDEN, "你已被踢出该房间，请稍后再试"),
     /** 房间管理员已满。 */
     ROOM_ADMIN_LIMIT(40904, HttpStatus.CONFLICT, "房间管理员已满"),
     /** 请求过于频繁。 */
