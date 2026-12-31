@@ -14,6 +14,16 @@ public final class RoomRedisKeys {
     private RoomRedisKeys() {
     }
 
+    /** 房间拉黑及房主个人拉黑共用的准入集合。 */
+    public static String blacklist(String room) {
+        return BASE + room + ":blacklist";
+    }
+
+    /** 个人方向仅根据房主判断，和房间名单的裸用户号分开。 */
+    public static String ownerBlock(String user) {
+        return "owner:" + user;
+    }
+
     /** 用户当前房间索引。 */
     public static String user(String userId) {
         return BASE + "user:" + userId;
